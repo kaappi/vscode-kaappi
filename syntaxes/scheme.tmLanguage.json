@@ -1,0 +1,100 @@
+{
+  "scopeName": "source.scheme",
+  "name": "Scheme",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#string" },
+    { "include": "#character" },
+    { "include": "#boolean" },
+    { "include": "#number" },
+    { "include": "#special-form" },
+    { "include": "#definition" },
+    { "include": "#builtin" },
+    { "include": "#quoted" },
+    { "include": "#parens" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.scheme",
+          "match": ";.*$"
+        },
+        {
+          "name": "comment.block.scheme",
+          "begin": "#\\|",
+          "end": "\\|#"
+        },
+        {
+          "name": "comment.datum.scheme",
+          "match": "#;\\s*\\S+"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.scheme",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.scheme",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "character": {
+      "name": "constant.character.scheme",
+      "match": "#\\\\(space|newline|tab|return|alarm|backspace|delete|escape|null|[^ \\t\\n\\r])"
+    },
+    "boolean": {
+      "name": "constant.language.boolean.scheme",
+      "match": "#[tf]\\b"
+    },
+    "number": {
+      "name": "constant.numeric.scheme",
+      "match": "(?<=[\\s(\\[])[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?(?=[\\s)\\]]|$)"
+    },
+    "special-form": {
+      "name": "keyword.control.scheme",
+      "match": "(?<=\\()(?:define|define-syntax|define-library|define-record-type|define-values|lambda|let|let\\*|letrec|letrec\\*|let-values|let\\*-values|if|cond|case|when|unless|and|or|begin|do|set!|quote|quasiquote|unquote|unquote-splicing|syntax-rules|import|export|include|delay|delay-force|guard|parameterize|case-lambda|cond-expand|with-exception-handler|call-with-current-continuation|call\\/cc|call-with-values|dynamic-wind|values|receive)(?=[\\s)])"
+    },
+    "definition": {
+      "match": "(?<=\\(define\\s+\\()([\\w\\-!?*+/<>=.:]+)",
+      "captures": {
+        "1": { "name": "entity.name.function.scheme" }
+      }
+    },
+    "builtin": {
+      "name": "support.function.scheme",
+      "match": "(?<=\\()(?:car|cdr|cons|list|append|map|for-each|apply|null\\?|pair\\?|number\\?|string\\?|symbol\\?|boolean\\?|vector\\?|procedure\\?|port\\?|char\\?|eof-object\\?|not|eq\\?|eqv\\?|equal\\?|display|write|newline|read|eval|load|error|raise|string-append|string-length|string-ref|string->number|number->string|vector-ref|vector-set!|vector-length|make-vector|open-input-file|open-output-file|close-port|call-with-port|with-input-from-file|with-output-to-file)(?=[\\s)])"
+    },
+    "quoted": {
+      "patterns": [
+        {
+          "name": "constant.other.quote.scheme",
+          "match": "'(?=[^ \\t\\n\\r)])"
+        },
+        {
+          "name": "keyword.operator.quasiquote.scheme",
+          "match": "`(?=[^ \\t\\n\\r)])"
+        },
+        {
+          "name": "keyword.operator.unquote.scheme",
+          "match": ",@?(?=[^ \\t\\n\\r)])"
+        }
+      ]
+    },
+    "parens": {
+      "patterns": [
+        {
+          "name": "punctuation.paren.open.scheme",
+          "match": "[\\(\\[]"
+        },
+        {
+          "name": "punctuation.paren.close.scheme",
+          "match": "[\\)\\]]"
+        }
+      ]
+    }
+  }
+}

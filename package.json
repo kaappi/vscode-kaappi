@@ -1,0 +1,71 @@
+{
+  "name": "kaappi-scheme",
+  "displayName": "Kaappi Scheme",
+  "description": "Syntax highlighting, completions, hover info, and diagnostics for Kaappi Scheme",
+  "version": "0.1.0",
+  "publisher": "kaappi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kaappi/vscode-kaappi"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:scheme"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "scheme",
+        "aliases": [
+          "Kaappi Scheme",
+          "Scheme",
+          "scheme"
+        ],
+        "extensions": [
+          ".scm",
+          ".sld",
+          ".ss",
+          ".sls"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "scheme",
+        "scopeName": "source.scheme",
+        "path": "./syntaxes/scheme.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Kaappi Scheme",
+      "properties": {
+        "kaappi.lspPath": {
+          "type": "string",
+          "default": "kaappi-lsp",
+          "description": "Path to the kaappi-lsp binary"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^5.0.0"
+  }
+}
